@@ -1,0 +1,74 @@
+{
+  "title": "Exact Ear-Intersecting Kalai–Meagher Conjecture for Polygon Triangulations (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization resolving the exact ear-intersecting case of the Kalai-Meagher conjecture for triangulations of a convex n-gon across all n >= 4, settling the primary open problem of Leader and Tan (arXiv:2610.39116v1) and tightening their Theorem 3 upper bound T_{n-1} + T_{n-3} to the exact sharp bound T_{n-1} = C_{n-3} with full ear-star uniqueness. Proves that every ear-intersecting family F of triangulations of a convex n-gon (n >= 4) satisfies |F| <= catalan (n - 3), with equality if and only if F is the full ear-star of some ear diagonal. Verified over Mathlib v4.35.0 using only standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and zero native_decide. The general diagonal-intersecting Kalai-Meagher conjecture remains open.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "extremal combinatorics",
+    "Erdos-Ko-Rado",
+    "polygon triangulations",
+    "Catalan numbers",
+    "Kalai-Meagher conjecture",
+    "ear-intersecting families"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2610.39116",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/blms/bdu110",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1402.3969",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jcta.2019.105205",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1710.02518",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/S0024610703004356",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.ejc.2021.103471",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/qmath/12.1.313",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2510.27689",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2107.06371",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

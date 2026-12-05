@@ -1,0 +1,294 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Exact Ear-Intersecting Kalai–Meagher Conjecture for Polygon Triangulations
+  description: >-
+    Standalone Lean 4.35.0 formalization resolving the exact ear-intersecting case of the
+    Kalai–Meagher conjecture for triangulations of a convex n-gon across all n >= 4, settling the
+    primary open problem of Leader and Tan (arXiv:2610.39116v1) and tightening their Theorem 3
+    finite upper bound T_{n-1} + T_{n-3} to the exact sharp bound T_{n-1} = C_{n-3} with full
+    ear-star uniqueness. The two Palomar Comparator-checked headline theorems in Challenge.lean
+    establish that for every convex n-gon with n >= 4 and every ear-intersecting family F of
+    triangulations (every two triangulations in F share at least one ear diagonal cutting off a
+    single apex vertex): (1) |F| <= catalan (n - 3) (earIntersecting_card_le), and (2)
+    |F| = catalan (n - 3) if and only if F is the full ear-star consisting of all triangulations
+    containing some fixed ear diagonal (earIntersecting_card_eq_iff). The proof is completely
+    elementary and discrete, combining iterated forward-difference Catalan ear-avoidance weights
+    and their discrete ratio envelopes, Borg's cross-intersection theorem via left-shifting and
+    Abel summation, Frankl's reflection injection, Kruskal-Katona complementary-level shadow
+    bounds, direct triangulation-level bidirectional adjacent ear compression, and exact small-n
+    analysis for 4 <= n <= 14. Supporting library modules reprove classical building blocks (exact
+    Catalan triangulation counts, Borg 2015 Theorem 2.1, Frankl reflection, and Kruskal-Katona
+    complementary-level bounds) internally; these are not claimed as novel. Every proof uses only
+    the three standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry outside
+    Challenge.lean and zero native_decide. The general diagonal-intersecting Kalai-Meagher
+    conjecture (families sharing an arbitrary internal diagonal, not necessarily an ear) remains
+    open.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05D05
+    - 05A15
+    - 05E45
+sources:
+  - title: >-
+      Exact ear-intersecting Kalai-Meagher theorem with full ear-star uniqueness via discrete
+      Catalan-difference weights, non-crossing cube bounds, and direct ear compression
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 proof establishing the exact sharp bound |F| <= C_{n-3} = T_{n-1}
+      and full ear-star equality characterization for all ear-intersecting families of
+      triangulations of a convex n-gon with n >= 4. Tightens Theorem 3 of Leader and Tan
+      (arXiv:2610.39116v1, |F| <= T_{n-1} + T_{n-3}) by removing the T_{n-3} error term and proving
+      rigidity for every n >= 4. Combines six discrete layers: (1) iterated forward-difference
+      Catalan weights w(s, a) with an exact 3-term discrete recurrence and simultaneous ratio
+      envelopes giving 7 * w(s, a) <= 3 * w(s, a + 1) for s >= 1, s + a >= 7; (2) left-shifting,
+      Borg's cross-intersection theorem (2015) lifted via Abel summation, and Frankl's reflection
+      injection; (3) Kruskal-Katona complementary-level and shifted-level bounds on non-crossing
+      ear cubes; (4) convex polygon combinatorics including exact Catalan ear-avoidance fiber
+      counts and adjacent ear-swap bijections; (5) direct triangulation-level ear compression and
+      parity-aware range-cover schedules resolving the low-degree regime for all n >= 15; and (6)
+      exact analysis for 4 <= n <= 14 (including hexagon/octagon half-ear counts and a 5-ear
+      augmentation contradicting the middle-degree bound at n = 14). Classical building blocks
+      reproved internally (Catalan triangulation counts, Borg 2015 Theorem 2.1, Frankl reflection,
+      Kruskal-Katona shadow consequences) are not claimed as novel. Prior-art checks on 2026-12-02
+      and 2026-12-05 across arXiv, OpenAlex, Palomar, GitHub, and LeftToSolve found Leader and Tan
+      (arXiv:2610.39116v1) and finite computational verifications of the general diagonal-intersecting
+      conjecture up to n = 10, with no complete proof of the exact ear-intersecting bound
+      |F| <= T_{n-1} with uniqueness for all n >= 4; global novelty beyond searched indexed sources
+      as of 2026-12-05 is not claimed. The general diagonal-intersecting Kalai-Meagher conjecture
+      remains open.
+  - title: "Some results on intersecting families of triangulations"
+    authors:
+      - Imre Leader
+      - Ta Sheng Tan
+    id: https://arxiv.org/abs/2610.39116
+    type: paper
+    location: "arXiv:2610.39116v1 (October 2026), Theorem 3 and Open Problem"
+    relationship: background
+    note: >-
+      Proves |F| <= T_{n-1} when intersections lie among chords incident to a fixed vertex
+      (Theorem 1) or among any n - 1 ears (Theorem 2), and proves |F| <= T_{n-1} + T_{n-3} for
+      general ear-intersecting families (Theorem 3). Removing the T_{n-3} error term to obtain the
+      exact bound |F| <= T_{n-1} for ear-intersecting families is posed as their primary open
+      problem, which this formalization resolves with full ear-star uniqueness for all n >= 4.
+  - title: "Intersecting family of triangulations"
+    contributors:
+      - name: Gil Kalai
+        role: problem-proposer
+    id: https://mathoverflow.net/questions/114646/intersecting-family-of-triangulations
+    type: web discussion
+    location: "MathOverflow Question #114646 (November 2012)"
+    relationship: background
+    note: >-
+      Poses the general diagonal-intersecting conjecture (also studied by Karen Meagher) asking
+      whether the maximum size of a family of triangulations of a convex n-gon whose members
+      pairwise share a diagonal is T_{n-1} = C_{n-3}, achieved by an ear-star. The general
+      diagonal-intersecting conjecture remains open; this repository proves the ear-intersecting
+      case.
+  - title: "A cross-intersection theorem for subsets of a set"
+    authors:
+      - Peter Borg
+    id: https://doi.org/10.1112/blms/bdu110
+    type: paper
+    location: "Bulletin of the London Mathematical Society 47(2) (2015), pp. 248-256; arXiv:1402.3969"
+    relationship: background
+    note: >-
+      Proves the compressed hereditary cross-intersection product bound (Theorem 2.1). Reproved
+      internally in CrossIntersection.lean (`borg_hereditary_compressed`) and lifted via Abel
+      summation (`weighted_borg_product_bound`) as a building block; not claimed as novel.
+  - title: "The EKR property for flag pure simplicial complexes without boundary"
+    authors:
+      - Jorge Alberto Olarte
+      - Francisco Santos
+      - Jonathan Spreer
+      - Christian Stump
+    id: https://doi.org/10.1016/j.jcta.2019.105205
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 172 (2020), 105205; arXiv:1710.02518"
+    relationship: background
+    note: >-
+      Studies EKR properties for flag pure simplicial complexes including the associahedron dual;
+      proves the general diagonal-intersecting Kalai-Meagher bound for n <= 7 and verifies it
+      computationally up to n = 9.
+  - title: "Intersecting families of separated sets"
+    authors:
+      - John Talbot
+    id: https://doi.org/10.1112/S0024610703004356
+    type: paper
+    location: "Journal of the London Mathematical Society 68(1) (2003), pp. 37-51"
+    relationship: background
+    note: >-
+      Proves the unweighted Erdős-Ko-Rado analogue for intersecting families of separated
+      r-element subsets of the cyclic group Z_n.
+  - title: "A short proof of Talbot's theorem for intersecting separated sets"
+    authors:
+      - Peter Borg
+      - Carl Feghali
+    id: https://doi.org/10.1016/j.ejc.2021.103471
+    type: paper
+    location: "European Journal of Combinatorics 101 (2022), 103471"
+    relationship: background
+    note: >-
+      Gives a short compression proof of Talbot's theorem on intersecting families of separated
+      sets in Z_n.
+  - title: "Intersection theorems for systems of finite sets"
+    authors:
+      - P. Erdős
+      - Chao Ko
+      - R. Rado
+    id: https://doi.org/10.1093/qmath/12.1.313
+    type: paper
+    location: "The Quarterly Journal of Mathematics 12(1) (1961), pp. 313-320"
+    relationship: background
+    note: "Foundational Erdős-Ko-Rado intersection theorem for uniform set families."
+  - title: "The shifting technique in extremal set theory"
+    authors:
+      - P. Frankl
+    type: paper
+    location: >-
+      In Surveys in Combinatorics 1987, London Mathematical Society Lecture Note Series 123,
+      Cambridge University Press (1987), pp. 81-110
+    relationship: background
+    note: >-
+      Survey of left-shifting and reflection arguments in extremal set theory; Frankl's reflection
+      injection for shifted intersecting families is reproved internally in CrossIntersection.lean
+      as a building block.
+  - title: "A Lovász-Kneser theorem for triangulations"
+    authors:
+      - Anton Molnar
+      - Cosmin Pohoata
+      - Michael Zheng
+      - Daniel G. Zhu
+    id: https://arxiv.org/abs/2510.27689
+    type: paper
+    location: "arXiv:2510.27689 (2025)"
+    relationship: background
+    note: >-
+      Studies chromatic numbers of Kneser graphs of polygon triangulations, a related extremal
+      problem on disjointness of triangulations.
+  - title: "Intersection Problems in Extremal Combinatorics: Theorems, Techniques and Questions Old and New"
+    authors:
+      - David Ellis
+    id: https://arxiv.org/abs/2107.06371
+    type: paper
+    location: "arXiv:2107.06371 (2021)"
+    relationship: background
+    note: >-
+      Survey of Erdős-Ko-Rado intersection problems and techniques in extremal combinatorics.
+related_formalizations:
+  - id: >-
+      https://github.com/tomato414941/truth-mines/tree/a5a1186f02ae415cf8f7bde75d6facfe603614ef/TruthMines/EarIntersectingTriangulations
+    relationship: adapts
+    note: >-
+      Initial Lean 4.35.0 formalization in the truth-mines repository (landed at commit
+      a5a1186f02ae415cf8f7bde75d6facfe603614ef) from which this standalone Lean 4.35.0
+      module-system package was extracted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of the two Palomar Comparator-checked headline
+    theorems in Challenge.lean (`earIntersecting_card_le` and `earIntersecting_card_eq_iff`),
+    proving the exact ear-intersecting Kalai-Meagher upper bound |F| <= C_{n-3} = T_{n-1} and full
+    ear-star equality characterization for all convex n-gons with n >= 4. Supporting modules also
+    prove exact Catalan triangulation counts (`card_triangulation_eq`), ear-star counts
+    (`card_earStar`), Borg's cross-intersection theorem (`borg_hereditary_compressed`), Frankl's
+    reflection injection (`frankl_reflection_weighted`), and Kruskal-Katona complementary-level
+    cube bounds (`high_degree_strict_bound`, `shifted_level_sum_bound`). Uses only standard Lean
+    axioms [propext, Classical.choice, Quot.sound], zero native_decide, and zero sorry outside
+    Challenge.lean. The general diagonal-intersecting Kalai-Meagher conjecture remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "EarIntersectingTriangulations.earIntersecting_card_le"
+      file: "EarIntersectingTriangulations/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "EarIntersectingTriangulations.earIntersecting_card_eq_iff"
+      file: "EarIntersectingTriangulations/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted proof construction, exact Python exploratory verification, Lean 4.35.0
+        formalization over Mathlib, automated statement-fidelity and literature audits, and
+        standalone module-system packaging under human supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the discrete Catalan-difference recurrence and
+    ratio envelopes, designing the direct triangulation-level ear-compression and parity-aware
+    range-cover arguments, writing the Lean 4.35.0 proofs over Mathlib, and packaging the
+    standalone Palomar Comparator repository under supervision by Toru Tanaka. Every proof
+    obligation is checked mechanically by the Lean 4.35.0 kernel with zero native_decide.
+fidelity:
+  divergences: >-
+    In Challenge.lean, all objects are defined directly over Mathlib without auxiliary instances or
+    custom wrappers: `Chord sides` stores an unordered non-adjacent diagonal canonically as a pair
+    `lo, hi : Fin sides` satisfying `lo.val + 2 <= hi.val` and `hi.val + 1 < lo.val + sides`;
+    `ChordsCross` expresses strict cyclic alternation of endpoints; `IsEar` characterizes ear
+    chords (endpoints at cyclic distance 2) directly by `chord.hi.val = chord.lo.val + 2 \/
+    chord.lo.val + sides = chord.hi.val + 2` (proved equivalent to the apex-cutting finset
+    `allEars sides hsides` in `Polygon.lean` via `isEar_iff_mem_allEars`); `Triangulation sides`
+    is the subtype of `(sides - 3)`-element pairwise non-crossing chord finsets (proved to have
+    exact cardinality `catalan (sides - 2)` for `sides >= 2` via `card_triangulation_eq`, and
+    inclusion-maximal via `triangulation_maximal`); `IsEarIntersecting fam` asserts that every
+    pair `triA, triB in fam` shares an ear chord (requiring `triA = triB` as well does not
+    restrict any family for `sides >= 4` because every triangulation of a convex `sides`-gon
+    contains at least one ear via `exists_ear_mem` and at least two for `sides >= 5` via
+    `pair_le_card_ears`); and `IsEarStar ear fam` asserts `forall tri, tri in fam <-> ear in
+    tri.val` (proved equivalent to `fam = earStar sides ear` via `isEarStar_iff_eq_earStar`, with
+    exact cardinality `catalan (sides - 3)` via `card_earStar` and ear-intersection via
+    `isEarIntersecting_earStar`). Both headline theorems state the Catalan bound directly via
+    Mathlib's `catalan (sides - 3)` (equal to `T_{sides - 1} = C_{sides - 3}` for `4 <= sides`,
+    with no natural-number subtraction underflow). For `sides = 4` (a square), both diagonals
+    `(0, 2)` and `(1, 3)` satisfy `IsEar` (each cuts off two opposite vertices), each triangulation
+    has `1` chord, and each ear-star is a singleton of size `catalan 1 = 1`.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated statement-fidelity, literature, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Palomar Comparator checks the two headline
+    theorems listed in comparator.json; Lean 4.35.0 checks both those theorems and all supporting
+    combinatorial and extremal set-theory theorems in EarIntersectingTriangulations/.
+alignment:
+  namespace: EarIntersectingTriangulations
+  statements:
+    - source: "Exact ear-intersecting Kalai-Meagher upper bound |F| <= C_{n-3} = T_{n-1} for all n >= 4"
+      lean: "EarIntersectingTriangulations.earIntersecting_card_le"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `fam.card <= catalan (sides - 3)` for every convex `sides`-gon with
+        `4 <= sides` and every ear-intersecting family `fam : Finset (Triangulation sides)`.
+    - source: "Full ear-star uniqueness characterization for maximum ear-intersecting families (n >= 4)"
+      lean: "EarIntersectingTriangulations.earIntersecting_card_eq_iff"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `fam.card = catalan (sides - 3) <-> exists ear, IsEar ear /\ IsEarStar ear fam`
+        for every convex `sides`-gon with `4 <= sides` and every ear-intersecting family
+        `fam : Finset (Triangulation sides)`.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

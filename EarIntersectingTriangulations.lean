@@ -1,0 +1,9 @@
+module
+
+public import EarIntersectingTriangulations.ChallengeDefs
+public import EarIntersectingTriangulations.CatalanWeights
+public import EarIntersectingTriangulations.CrossIntersection
+public import EarIntersectingTriangulations.KruskalBounds
+public import EarIntersectingTriangulations.Polygon
+public import EarIntersectingTriangulations.EarCompression
+public import EarIntersectingTriangulations.Main
