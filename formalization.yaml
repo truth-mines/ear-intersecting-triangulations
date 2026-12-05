@@ -61,8 +61,9 @@ sources:
       reproved internally (Catalan triangulation counts, Borg 2015 Theorem 2.1, Frankl reflection,
       Kruskal-Katona shadow consequences) are not claimed as novel. Prior-art checks on 2026-12-02
       and 2026-12-05 across arXiv, OpenAlex, Palomar, GitHub, and LeftToSolve found Leader and Tan
-      (arXiv:2610.39116v1) and finite computational verifications of the general diagonal-intersecting
-      conjecture up to n = 10, with no complete proof of the exact ear-intersecting bound
+      (arXiv:2610.39116v1) and Olarte, Santos, Spreer, and Stump (JCTA 2020, arXiv:1710.02518,
+      proving the general diagonal-intersecting bound for n <= 7 and verifying it computationally
+      up to n = 9), with no complete proof of the exact ear-intersecting bound
       |F| <= T_{n-1} with uniqueness for all n >= 4; global novelty beyond searched indexed sources
       as of 2026-12-05 is not claimed. The general diagonal-intersecting Kalai-Meagher conjecture
       remains open.
