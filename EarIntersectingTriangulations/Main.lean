@@ -43,6 +43,21 @@ open Finset
 
 /-! ### Exact small Catalan triangulation counts -/
 
+lemma catalan_step {n a b c prev next : ℕ}
+    (hPrev : catalan n = prev)
+    (hA : n + 2 = a) (hB : n + 1 = b) (hC : 4 * n + 2 = c)
+    (hMul : a * next = c * prev) (hPos : 0 < a) :
+    catalan b = next := by
+  have hRec := catalan_recurrence n
+  rw [hA, hB, hC, hPrev] at hRec
+  exact Nat.eq_of_mul_eq_mul_left hPos (hRec.trans hMul.symm)
+
+lemma polyTriangCount_of_catalan {m k v : ℕ} (hSub : m - 2 = k) (hCat : catalan k = v) :
+    polyTriangCount m = v := by
+  unfold polyTriangCount
+  rw [hSub]
+  exact hCat
+
 theorem polyTriangCount_small_values :
     polyTriangCount 3 = 1 ∧
     polyTriangCount 4 = 2 ∧
@@ -58,23 +73,20 @@ theorem polyTriangCount_small_values :
   have hA : catalan 1 = 1 := catalan_one
   have hB : catalan 2 = 2 := catalan_two
   have hC : catalan 3 = 5 := catalan_three
-  have hD : catalan 4 = 14 := by
-    have hRec := catalan_recurrence 3; change 5 * catalan 4 = 14 * catalan 3 at hRec; rw [hC] at hRec; omega
-  have hE : catalan 5 = 42 := by
-    have hRec := catalan_recurrence 4; change 6 * catalan 5 = 18 * catalan 4 at hRec; rw [hD] at hRec; omega
-  have hF : catalan 6 = 132 := by
-    have hRec := catalan_recurrence 5; change 7 * catalan 6 = 22 * catalan 5 at hRec; rw [hE] at hRec; omega
-  have hG : catalan 7 = 429 := by
-    have hRec := catalan_recurrence 6; change 8 * catalan 7 = 26 * catalan 6 at hRec; rw [hF] at hRec; omega
-  have hH : catalan 8 = 1430 := by
-    have hRec := catalan_recurrence 7; change 9 * catalan 8 = 30 * catalan 7 at hRec; rw [hG] at hRec; omega
-  have hI : catalan 9 = 4862 := by
-    have hRec := catalan_recurrence 8; change 10 * catalan 9 = 34 * catalan 8 at hRec; rw [hH] at hRec; omega
-  have hJ : catalan 10 = 16796 := by
-    have hRec := catalan_recurrence 9; change 11 * catalan 10 = 38 * catalan 9 at hRec; rw [hI] at hRec; omega
-  have hK : catalan 11 = 58786 := by
-    have hRec := catalan_recurrence 10; change 12 * catalan 11 = 42 * catalan 10 at hRec; rw [hJ] at hRec; omega
-  exact ⟨hA, hB, hC, hD, hE, hF, hG, hH, hI, hJ, hK⟩
+  have hD : catalan 4 = 14 := catalan_step hC rfl rfl rfl rfl (by decide)
+  have hE : catalan 5 = 42 := catalan_step hD rfl rfl rfl rfl (by decide)
+  have hF : catalan 6 = 132 := catalan_step hE rfl rfl rfl rfl (by decide)
+  have hG : catalan 7 = 429 := catalan_step hF rfl rfl rfl rfl (by decide)
+  have hH : catalan 8 = 1430 := catalan_step hG rfl rfl rfl rfl (by decide)
+  have hI : catalan 9 = 4862 := catalan_step hH rfl rfl rfl rfl (by decide)
+  have hJ : catalan 10 = 16796 := catalan_step hI rfl rfl rfl rfl (by decide)
+  have hK : catalan 11 = 58786 := catalan_step hJ rfl rfl rfl rfl (by decide)
+  exact ⟨polyTriangCount_of_catalan rfl hA, polyTriangCount_of_catalan rfl hB,
+    polyTriangCount_of_catalan rfl hC, polyTriangCount_of_catalan rfl hD,
+    polyTriangCount_of_catalan rfl hE, polyTriangCount_of_catalan rfl hF,
+    polyTriangCount_of_catalan rfl hG, polyTriangCount_of_catalan rfl hH,
+    polyTriangCount_of_catalan rfl hI, polyTriangCount_of_catalan rfl hJ,
+    polyTriangCount_of_catalan rfl hK⟩
 
 /-! ### Middle-degree strict bound (`sides ≥ 6`) -/
 
@@ -209,85 +221,93 @@ theorem low_degree_ear_strict_small {sides : ℕ} (hLo : 6 ≤ sides) (hHi : sid
         sides = 11 ∨ sides = 12 ∨ sides = 13 ∨ sides = 14 := by omega
     rcases hSidesDisj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · -- `sides = 6`: `T_4 = 2`, `T_5 = 5`.
+      rw [show (6 - 2 : ℕ) = 4 from rfl, hTQuad] at hStarUnion
+      rw [show (6 - 1 : ℕ) = 5 from rfl, hTPent]
       by_cases hMinEq : minEars = 2
-      · rw [hMinEq, hTQuad] at hStarUnion; rw [hTPent]; omega
+      · rw [hMinEq] at hStarUnion; omega
       · have hFamSub : fam ⊆ Finset.univ.filter (fun tri : Triangulation 6 =>
             3 ≤ ((allEars 6 (by omega)).filter (· ∈ tri)).card) := fun tri hTri =>
           Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
             change 3 ≤ earCount tri; have := hPivotMin tri hTri; omega⟩
         have hLe := (Finset.card_le_card hFamSub).trans card_triangulations_hexagon_triple_ears.le
-        rw [hTPent]; omega
+        omega
     · -- `sides = 7`: `T_5 = 5`, `T_6 = 14`.
+      rw [show (7 - 2 : ℕ) = 5 from rfl, hTPent] at hStarUnion hDoubleCount
+      rw [show (7 - 1 : ℕ) = 6 from rfl, hTHex]
       by_cases hMinEq : minEars = 2
-      · rw [hMinEq, hTPent] at hStarUnion; rw [hTHex]; omega
+      · rw [hMinEq] at hStarUnion; omega
       · have hGe : 3 ≤ minEars := by omega
         have hMul : 3 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTPent] at hDoubleCount; rw [hTHex]; omega
+        omega
     · -- `sides = 8`: `T_6 = 14`, `T_7 = 42`.
+      rw [show (8 - 2 : ℕ) = 6 from rfl, hTHex] at hStarUnion
+      rw [show (8 - 1 : ℕ) = 7 from rfl, hTHept]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTHex] at hStarUnion
-        have hUp : minEars * 14 ≤ 3 * 14 := Nat.mul_le_mul_right 14 hMinLe
-        rw [hTHept]; omega
+      · have hUp : minEars * 14 ≤ 3 * 14 := Nat.mul_le_mul_right 14 hMinLe
+        omega
       · have hFamSub : fam ⊆ Finset.univ.filter (fun tri : Triangulation 8 =>
             4 ≤ ((allEars 8 (by omega)).filter (· ∈ tri)).card) := fun tri hTri =>
           Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
             change 4 ≤ earCount tri; have := hPivotMin tri hTri; omega⟩
         have hLe := (Finset.card_le_card hFamSub).trans card_triangulations_octagon_quad_ears.le
-        rw [hTHept]; omega
+        omega
     · -- `sides = 9`: `T_7 = 42`, `T_8 = 132`.
+      rw [show (9 - 2 : ℕ) = 7 from rfl, hTHept] at hStarUnion hDoubleCount
+      rw [show (9 - 1 : ℕ) = 8 from rfl, hTOct]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTHept] at hStarUnion
-        have hUp : minEars * 42 ≤ 3 * 42 := Nat.mul_le_mul_right 42 hMinLe
-        rw [hTOct]; omega
+      · have hUp : minEars * 42 ≤ 3 * 42 := Nat.mul_le_mul_right 42 hMinLe
+        omega
       · have hGe : 4 ≤ minEars := by omega
         have hMul : 4 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTHept] at hDoubleCount; rw [hTOct]; omega
+        omega
     · -- `sides = 10`: `T_8 = 132`, `T_9 = 429`.
+      rw [show (10 - 2 : ℕ) = 8 from rfl, hTOct] at hStarUnion hDoubleCount
+      rw [show (10 - 1 : ℕ) = 9 from rfl, hTNon]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTOct] at hStarUnion
-        have hUp : minEars * 132 ≤ 3 * 132 := Nat.mul_le_mul_right 132 hMinLe
-        rw [hTNon]; omega
+      · have hUp : minEars * 132 ≤ 3 * 132 := Nat.mul_le_mul_right 132 hMinLe
+        omega
       · have hGe : 4 ≤ minEars := by omega
         have hMul : 4 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTOct] at hDoubleCount; rw [hTNon]; omega
+        omega
     · -- `sides = 11`: `T_9 = 429`, `T_10 = 1430`.
+      rw [show (11 - 2 : ℕ) = 9 from rfl, hTNon] at hStarUnion hDoubleCount
+      rw [show (11 - 1 : ℕ) = 10 from rfl, hTDec]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTNon] at hStarUnion
-        have hUp : minEars * 429 ≤ 3 * 429 := Nat.mul_le_mul_right 429 hMinLe
-        rw [hTDec]; omega
+      · have hUp : minEars * 429 ≤ 3 * 429 := Nat.mul_le_mul_right 429 hMinLe
+        omega
       · have hGe : 4 ≤ minEars := by omega
         have hMul : 4 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTNon] at hDoubleCount; rw [hTDec]; omega
+        omega
     · -- `sides = 12`: `T_10 = 1430`, `T_11 = 4862`.
+      rw [show (12 - 2 : ℕ) = 10 from rfl, hTDec] at hStarUnion hDoubleCount
+      rw [show (12 - 1 : ℕ) = 11 from rfl, hTUndec]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTDec] at hStarUnion
-        have hUp : minEars * 1430 ≤ 3 * 1430 := Nat.mul_le_mul_right 1430 hMinLe
-        rw [hTUndec]; omega
+      · have hUp : minEars * 1430 ≤ 3 * 1430 := Nat.mul_le_mul_right 1430 hMinLe
+        omega
       · have hGe : 4 ≤ minEars := by omega
         have hMul : 4 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTDec] at hDoubleCount; rw [hTUndec]; omega
+        omega
     · -- `sides = 13`: `T_11 = 4862`, `T_12 = 16796`.
+      rw [show (13 - 2 : ℕ) = 11 from rfl, hTUndec] at hStarUnion hDoubleCount
+      rw [show (13 - 1 : ℕ) = 12 from rfl, hTDodec]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTUndec] at hStarUnion
-        have hUp : minEars * 4862 ≤ 3 * 4862 := Nat.mul_le_mul_right 4862 hMinLe
-        rw [hTDodec]; omega
+      · have hUp : minEars * 4862 ≤ 3 * 4862 := Nat.mul_le_mul_right 4862 hMinLe
+        omega
       · have hGe : 4 ≤ minEars := by omega
         have hMul : 4 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTUndec] at hDoubleCount; rw [hTDodec]; omega
+        omega
     · -- `sides = 14`: `T_12 = 16796`, `T_13 = 58786`.
+      rw [show (14 - 2 : ℕ) = 12 from rfl, hTDodec] at hStarUnion hDoubleCount hSumHi hLowDeg
+      rw [show (14 - 1 : ℕ) = 13 from rfl, hTTridec]
       by_cases hMinLe : minEars ≤ 3
-      · rw [hTDodec] at hStarUnion
-        have hUp : minEars * 16796 ≤ 3 * 16796 := Nat.mul_le_mul_right 16796 hMinLe
-        rw [hTTridec]; omega
+      · have hUp : minEars * 16796 ≤ 3 * 16796 := Nat.mul_le_mul_right 16796 hMinLe
+        omega
       · have hGe : 4 ≤ minEars := by omega
         have hMul : 4 * fam.card ≤ minEars * fam.card := Nat.mul_le_mul_right fam.card hGe
-        rw [hTDodec] at hDoubleCount
-        rw [hTTridec]
         by_contra hNotLt
         have hCardEq : fam.card = 58786 := by omega
         -- Equality forces every member of `fam` to have `4` ears and every ear to have degree `16796`.
         have hSumEqExact : ∑ tri ∈ fam, earCount tri = 4 * fam.card := by
-          rw [hTDodec] at hSumHi
           omega
         have hEveryFour : ∀ tri ∈ fam, earCount tri = 4 := by
           intro tri hTri
@@ -302,13 +322,12 @@ theorem low_degree_ear_strict_small {sides : ℕ} (hLo : 6 ≤ sides) (hHi : sid
           omega
         have hEveryDeg : ∀ ear ∈ allEars 14 (by omega), earDeg fam ear = 16796 := by
           intro ear hEar
-          have hLeEar : earDeg fam ear ≤ 16796 := by rw [← hTDodec]; exact hLowDeg ear hEar
+          have hLeEar : earDeg fam ear ≤ 16796 := hLowDeg ear hEar
           by_contra hNeDeg
           have hLtDeg : earDeg fam ear < 16796 := by omega
           have hRest : ∑ e ∈ (allEars 14 (by omega)).erase ear, earDeg fam e ≤
               ∑ _e ∈ (allEars 14 (by omega)).erase ear, 16796 :=
-            Finset.sum_le_sum fun e hE => by
-              rw [← hTDodec]; exact hLowDeg e (Finset.mem_of_mem_erase hE)
+            Finset.sum_le_sum fun e hE => hLowDeg e (Finset.mem_of_mem_erase hE)
           have hSplit := (Finset.add_sum_erase (allEars 14 (by omega)) (earDeg fam) hEar).symm
           have hConst : ∑ _e ∈ (allEars 14 (by omega)).erase ear, 16796 = 13 * 16796 := by
             rw [Finset.sum_const_nat (fun _ _ => rfl), Finset.card_erase_of_mem hEar,
@@ -418,11 +437,12 @@ theorem low_degree_ear_strict_small {sides : ℕ} (hLo : 6 ≤ sides) (hHi : sid
           omega
         have hCentLt := intermediate_degree_ear_strict_bound (sides := 14) (by omega) hAugInter
           (earChord_mem_allEars 14 (by omega) extraAp)
-          (by rw [hAugDeg, hTDodec]; omega)
-          (by rw [hAugDeg, hTTridec, hTDodec]; omega)
+          (by rw [hAugDeg, show (14 - 2 : ℕ) = 12 from rfl, hTDodec]; omega)
+          (by rw [hAugDeg, show (14 - 1 : ℕ) = 13 from rfl, show (14 - 2 : ℕ) = 12 from rfl,
+            hTTridec, hTDodec]; omega)
         have hAugCard : augFam.card = 58787 := by
           rw [Finset.card_insert_of_notMem hExtraNotFam, hCardEq]
-        rw [hAugCard, hTTridec] at hCentLt
+        rw [hAugCard, show (14 - 1 : ℕ) = 13 from rfl, hTTridec] at hCentLt
         omega
 
 /-! ### Small polygons (`sides = 4` and `sides = 5`) -/

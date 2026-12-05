@@ -762,8 +762,8 @@ theorem high_degree_strict_bound {sides dim : ℕ} (hSidesSix : 6 ≤ sides) (hD
     · -- Small polygons `sides ∈ {6, 7}`: direct arithmetic check on the possible `(sides, dim)`.
       have hCatFour : catalan 4 = 14 := by
         have hRec := catalan_recurrence 3
-        change 5 * catalan 4 = 14 * catalan 3 at hRec
-        rw [catalan_three] at hRec
+        rw [show (3 + 2 : ℕ) = 5 from rfl, show (3 + 1 : ℕ) = 4 from rfl,
+          show (4 * 3 + 2 : ℕ) = 14 from rfl, catalan_three] at hRec
         omega
       have hSidesVal : sides = 6 ∨ sides = 7 := by omega
       rcases hSidesVal with rfl | rfl
