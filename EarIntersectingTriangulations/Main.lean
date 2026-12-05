@@ -634,8 +634,7 @@ theorem earIntersecting_card_le {sides : ℕ} (hsides : 4 ≤ sides)
       ((isEarIntersecting_iff_allEars hsides fam).mp hInter)).1
   have hCount : polyTriangCount (sides - 1) = catalan (sides - 3) := by
     unfold polyTriangCount
-    congr 1
-    omega
+    exact congrArg catalan (by omega)
   rwa [hCount] at hBound
 
 /-- **Full Ear-Star Uniqueness for Maximum Ear-Intersecting Families**:
@@ -651,8 +650,7 @@ theorem earIntersecting_card_eq_iff {sides : ℕ} (hsides : 4 ≤ sides)
       ((isEarIntersecting_iff_allEars hsides fam).mp hInter)).2
   have hCount : polyTriangCount (sides - 1) = catalan (sides - 3) := by
     unfold polyTriangCount
-    congr 1
-    omega
+    exact congrArg catalan (by omega)
   rw [hCount] at hIff
   rw [hIff]
   constructor

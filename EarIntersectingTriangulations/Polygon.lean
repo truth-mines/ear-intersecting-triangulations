@@ -883,7 +883,7 @@ theorem isEar_iff_mem_allEars {sides : ℕ} (hsides : 4 ≤ sides) (chord : Chor
         earChord_interior_vals hsides apex (by dsimp [apex]; omega) (by dsimp [apex]; omega)
       have hEq : earChord sides hsides apex = chord := by
         apply Chord.ext <;> apply Fin.ext
-        · rw [hVals.1]; dsimp [apex]; omega
+        · exact hVals.1.trans (Nat.add_sub_cancel chord.lo.val 1)
         · rw [hVals.2]; dsimp [apex]; omega
       rw [← hEq]
       exact earChord_mem_allEars sides hsides apex
@@ -970,7 +970,6 @@ theorem isEarStar_iff_eq_earStar {sides : ℕ} (ear : Chord sides)
     exact hStar tri
   · rintro rfl tri
     simp only [earStar, Finset.mem_filter, Finset.mem_univ, true_and, mem_triangulation_iff]
-    exact Iff.rfl
 
 theorem isEarIntersecting_earStar {sides : ℕ} (hsides : 4 ≤ sides) {ear : Chord sides}
     (hEar : ear ∈ allEars sides hsides) :
